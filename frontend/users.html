@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Utilisateurs - Admin OCP</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+  <header class="admin-header">
+    <button class="menu-btn" aria-label="Retour" onclick="goBack()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <div class="title-container">
+      <img src="logo_ocp.png" alt="OCP Logo" class="header-logo">
+      <div class="title">Gestion des Utilisateurs</div>
+      <div class="subtitle">Administration des comptes</div>
+    </div>
+    <div class="header-controls">
+      <div class="user-profile">
+        <div class="user-details">
+          <span class="user-name" id="current-user-name">Administrateur</span>
+          <span class="user-email" id="current-user-email">admin@ocp.com</span>
+        </div>
+        <div class="user-avatar">
+          <i class="fas fa-user-cog"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1><i class="fas fa-users"></i> Gestion des utilisateurs</h1>
+      <button class="admin-btn" onclick="goToAdmin()">
+        <i class="fas fa-tachometer-alt"></i> Retour au tableau de bord
+      </button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="user-search" placeholder="Rechercher un utilisateur...">
+      <button><i class="fas fa-search"></i></button>
+    </div>
+
+    <div class="admin-card">
+      <h2><i class="fas fa-user-plus"></i> Ajouter un utilisateur</h2>
+      <form id="user-form" class="admin-form">
+        <div class="form-group">
+          <label for="user-name"><i class="fas fa-user"></i> Nom complet :</label>
+          <input type="text" id="user-name" required>
+        </div>
+        <div class="form-group">
+          <label for="user-email"><i class="fas fa-envelope"></i> Email :</label>
+          <input type="email" id="user-email" required>
+        </div>
+        <div class="form-group">
+          <label for="user-password"><i class="fas fa-lock"></i> Mot de passe :</label>
+          <input type="password" id="user-password" required>
+        </div>
+        <div class="form-group">
+          <label for="user-role"><i class="fas fa-user-tag"></i> Rôle :</label>
+          <select id="user-role" required>
+            <option value="user">Utilisateur</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+        <button type="submit" class="admin-btn">
+          <i class="fas fa-user-plus"></i> Créer l'utilisateur
+        </button>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <h2><i class="fas fa-users"></i> Utilisateurs existants</h2>
+      <div id="users-list">
+        <p>Chargement des utilisateurs...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL D'ÉDITION D'UTILISATEUR -->
+  <div class="modal" id="editUserModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Modifier l'utilisateur</h3>
+        <button class="close-modal" onclick="closeModal('editUserModal')">&times;</button>
+      </div>
+      <form id="edit-user-form" class="modal-form">
+        <input type="hidden" id="edit-user-id">
+        <div class="form-group">
+          <label for="edit-user-name">Nom complet :</label>
+          <input type="text" id="edit-user-name" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-user-email">Email :</label>
+          <input type="email" id="edit-user-email" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-user-role">Rôle :</label>
+          <select id="edit-user-role" required>
+            <option value="user">Utilisateur</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-user-password">Nouveau mot de passe (laisser vide pour ne pas changer) :</label>
+          <input type="password" id="edit-user-password">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="admin-btn admin-btn-secondary" onclick="closeModal('editUserModal')">Annuler</button>
+          <button type="submit" class="admin-btn">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="notification" id="notification"></div>
+
+  <script src="users-script.js"></script>
+</body>
+</html>

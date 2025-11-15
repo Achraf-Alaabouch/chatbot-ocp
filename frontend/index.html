@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistant Technique OCP</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script>
+  // Vérifier si l'utilisateur est connecté (NOUVEAU SYSTÈME)
+  document.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('ocp-access-token');
+      const currentUser = localStorage.getItem('ocp-current-user');
+      
+      if (!token || !currentUser) {
+          window.location.href = 'login.html';
+      }
+  });
+
+  // Ajouter une option de déconnexion dans le menu utilisateur
+  function initUserMenu() {
+      const userAvatar = document.querySelector('.user-avatar');
+      if (userAvatar) {
+          userAvatar.addEventListener('click', () => {
+              if (confirm('Voulez-vous vous déconnecter ?')) {
+                  localStorage.removeItem('ocp-access-token');
+                  localStorage.removeItem('ocp-current-user');
+                  window.location.href = 'login.html';
+              }
+          });
+      }
+  }
+
+  // Appeler cette fonction après le chargement du DOM
+  document.addEventListener('DOMContentLoaded', initUserMenu);
+  </script>
+
+  <header>
+    <button class="menu-btn" aria-label="Ouvrir le menu" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="title-container">
+      <img src="logo_ocp.png" alt="OCP Logo" class="header-logo">
+      <div class="title">Assistant Technique OCP</div>
+      <div class="subtitle">Support Intelligent</div>
+    </div>
+    <div class="header-controls">
+      <div class="connection-status">
+        <i class="fas fa-circle"></i>
+        <span>En ligne</span>
+      </div>
+      <select class="lang-select" id="lang-select">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+      
+      <!-- AJOUT DU BOUTON ADMIN -->
+      <button class="admin-btn-header" id="admin-btn" style="display: none;">
+        <i class="fas fa-cog"></i> Panneau d'administration
+      </button>
+      
+      <div class="user-avatar">
+        <i class="fas fa-user-circle"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main">
+    <div class="sidebar closed" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="logo_ocp.png" alt="OCP Logo" class="sidebar-logo">
+        <span>Assistant Technique</span>
+      </div>
+      <button class="new-chat-btn" onclick="newChat()">
+        <i class="fas fa-plus"></i> Nouvelle conversation
+      </button>
+      <div class="sidebar-header">
+        <h3>Historique des conversations</h3>
+        <button class="clear-history" onclick="clearHistory()" title="Effacer l'historique">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+      <div class="history-container">
+        <div id="history-list"></div>
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-area" id="chat-area">
+        <div class="welcome-message">
+          <div class="welcome-content">
+            <div class="logo-container">
+              <img src="logo_ocp.png" alt="OCP Logo" class="welcome-logo">
+            </div>
+            <h2>Assistant Technique OCP</h2>
+            <p>Comment puis-je vous aider aujourd'hui ?</p>
+            <div class="welcome-features">
+              <div class="feature">
+                <i class="fas fa-lightbulb"></i>
+                <span>Résolution de problèmes techniques</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-book"></i>
+                <span>Documentation et guides</span>
+              </div>
+              <div class="feature">
+                <i class="fas fa-question-circle"></i>
+                <span>Support 24/7</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="input-bar">
+        <div class="input-container">
+          <button class="voice-btn" aria-label="Activer la reconnaissance vocale">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <textarea id="user-input" placeholder="Tapez votre question ici..."></textarea>
+          <div class="input-buttons">
+            <button class="attach-btn" aria-label="Joindre un fichier">
+              <i class="fas fa-paperclip"></i>
+            </button>
+            <button class="send-btn" aria-label="Envoyer le message" onclick="sendMessage()">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+        <div class="input-footer">
+          <span>L'Assistant OCP peut faire des erreurs. Vérifiez les informations importantes.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="notification" id="notification"></div>
+
+  <script src="script.js"></script>
+
+  <!-- SCRIPT POUR AFFICHER LE BOUTON ADMIN -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+      const currentUser = JSON.parse(localStorage.getItem('ocp-current-user'));
+      const adminBtn = document.getElementById('admin-btn');
+      
+      if (currentUser && currentUser.role === 'admin' && adminBtn) {
+          adminBtn.style.display = 'block';
+          adminBtn.addEventListener('click', () => {
+              window.location.href = 'admin.html';
+          });
+      }
+  });
+  </script>
+</body>
+</html>
